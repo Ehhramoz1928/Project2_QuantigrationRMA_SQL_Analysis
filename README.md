@@ -42,3 +42,30 @@ Project2_QuantigrationRMA_SQL_Analysis/
 ├── orders_output.csv                      # Additional order output file in lab workspace
 ├── rma.csv                                # RMA source file in lab workspace
 └── mysqlsampledatabase.sql                # Sample database script in lab workspace
+____________________________________________________________________________________________________________
+
+SQL Queries
+1. Returns by State
+
+Joins customer, order, and return tables to count total returns per state from highest to lowest:
+
+SELECT c.State, COUNT(r.RMAID) AS TotalReturns
+FROM Collaborator c
+INNER JOIN Orders o ON c.CustomerID = o.CustomerID
+INNER JOIN RMA r ON o.OrderID = r.OrderID
+GROUP BY c.State
+ORDER BY TotalReturns DESC;
+
+
+2. Percentage of Returns by Product Type
+
+Calculates return volume and percentage share of total RMA records for each switch model:
+
+SELECT o.SKU,
+       o.Description,
+       COUNT(r.RMAID) AS ProductReturns,
+       ROUND((COUNT(r.RMAID) * 100.0) / (SELECT COUNT(*) FROM RMA), 2) AS ReturnPercentage
+FROM Orders o
+INNER JOIN RMA r ON o.OrderID = r.OrderID
+GROUP BY o.SKU, o.Description
+ORDER BY ProductReturns DESC;
