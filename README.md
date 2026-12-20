@@ -45,6 +45,7 @@ Project2_QuantigrationRMA_SQL_Analysis/
 ____________________________________________________________________________________________________________
 
 SQL Queries
+
 1. Returns by State
 
 Joins customer, order, and return tables to count total returns per state from highest to lowest:
